@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Early detection of Lewy Body Dementia — Owen Liu</title>
+    <meta name="description" content="A proposal using the MC-004 machine learning algorithm on quantitative EEG to tell Lewy Body Dementia apart from Alzheimer's disease early.">
+    <meta property="og:image" content="../assets/img/lbd-title.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+    <header class="site-header wrap">
+        <a class="wordmark" href="../index.html">Owen Liu</a>
+        <nav class="nav" aria-label="Main">
+            <a href="../index.html#work" aria-current="page">Projects</a>
+            <a href="../index.html#education">Education</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="wrap">
+            <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+
+            <div class="p-head p-head-grid">
+                <div>
+                    <p class="label">Research proposal</p>
+                    <h1>Early detection of Lewy Body Dementia</h1>
+                    <p class="p-dek">
+                        Applying the MC-004 machine learning algorithm to quantitative EEG to differentiate Lewy Body
+                        Dementia from Alzheimer's disease at a stage where existing methods cannot.
+                    </p>
+                </div>
+            </div>
+
+            <figure class="p-hero contain">
+                <img src="../assets/img/lbd-pipeline.png" width="1467" height="825" alt="Three-step diagram: qEEG data collected from Alzheimer's and Lewy body dementia patients, the MC-004 algorithm processing it with a linear support vector machine, and an output index number where below zero favours an Alzheimer's diagnosis and zero or above favours Lewy Body Dementia">
+            </figure>
+            <p class="caption label">Fig. 1 — From qEEG recording to a single diagnostic index</p>
+
+            <div class="p-body">
+                <aside class="p-toc" aria-label="On this page">
+                    <span class="label">On this page</span>
+                    <ol>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#problem">The problem</a></li>
+                        <li><a href="#approach">Our approach</a></li>
+                        <li><a href="#market">Market &amp; rollout</a></li>
+                    </ol>
+                </aside>
+
+                <article class="p-content">
+                    <section id="overview">
+                        <h2>Overview</h2>
+                        <p>
+                            A proposal, developed under the name LBDiagnostics, for a diagnostic system applying the
+                            MC-004 machine learning algorithm to quantitative electroencephalography (qEEG) to
+                            differentiate Lewy Body Dementia (LBD) from Alzheimer's disease (AD) at an early stage,
+                            coupled with an algorithm that generates individualised treatment plans from the resulting
+                            diagnosis.
+                        </p>
+                    </section>
+
+                    <section id="problem">
+                        <h2>The problem</h2>
+                        <p>
+                            LBD is the second leading cause of neurodegenerative dementia, yet cases remain poorly
+                            characterised and are frequently misdiagnosed. Aggregated α-synuclein adopts β-pleated sheet
+                            conformations that accumulate as cytotoxic Lewy bodies, sequestering mitochondria and other
+                            subcellular components, disrupting axonal transport and producing neuronal death.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/lbd-misdiagnosis.png" width="1467" height="825" loading="lazy" alt="Timeline of one patient's symptoms from age 78 to 83 — panic attacks, parkinsonism, cognitive decline, fluctuating awareness, autonomic dysfunction, functional decline and visual hallucinations — marked with an Alzheimer's misdiagnosis at 80, a Parkinson's misdiagnosis at 81, and a probable Lewy body diagnosis only after age 83">
+                        </figure>
+                        <p class="caption label">Fig. 2 — Years of misdiagnosis before a correct one (Ying et al., 2022)</p>
+                        <p>
+                            Misdiagnosis carries consequences beyond delayed treatment. Antipsychotics routinely
+                            administered for other dementias can precipitate neuroleptic malignant syndrome, a fatal
+                            reaction, in patients with LBD.
+                        </p>
+                        <p>
+                            Existing methods trade accuracy against invasiveness and timing. DaTscan, MIBG and FDG-PET
+                            each depend on imaging modalities that are costly and largely informative only at later
+                            stages, while definitive confirmation often requires post-mortem examination. This leaves an
+                            unmet need for a method that is both accurate and available early in the disease course.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/lbd-gap.png" width="1467" height="825" loading="lazy" alt="Bubble chart of diagnostic accuracy against time from early to late stage, showing clinical criteria, MRI, CT, MIBG, DaTscan and FDG-PET clustered at late stage, post-mortem examination at death, and a large red GAP bubble at high accuracy in the early stage where nothing exists">
+                        </figure>
+                        <p class="caption label">Fig. 3 — The gap: high accuracy at the early stage (adapted from McKeith et al., 2013)</p>
+                    </section>
+
+                    <section id="approach">
+                        <h2>Our approach</h2>
+                        <p>
+                            qEEG offers a non-invasive alternative. Bonanni et al. (2015) identified dominant frequency
+                            patterns specific to LBD, distinct from the single pattern shared by healthy controls and
+                            patients with AD, establishing qEEG as a candidate early biomarker.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/lbd-qeeg.png" width="1467" height="825" loading="lazy" alt="Five EEG frequency patterns, with pattern 1 at 8 Hz highlighted as typical of healthy controls and Alzheimer's disease, and patterns 2 to 5 with lower dominant frequencies highlighted as specific to Lewy Body Dementia">
+                        </figure>
+                        <p class="caption label">Fig. 4 — qEEG patterns specific to LBD (adapted from Bonanni et al., 2015)</p>
+                        <p>
+                            The MC-004 algorithm classifies these recordings using a linear support vector machine,
+                            returning a single index value: below zero indicates a more probable AD diagnosis, zero or
+                            above a more probable LBD diagnosis (Fig. 1). A secondary algorithm takes this output
+                            together with clinician-entered symptoms, comorbidities, allergies and insurance status, and
+                            returns ranked treatment options with their respective advantages and drawbacks.
+                        </p>
+                        <p>
+                            At approximately 90% accuracy the model is marginally less accurate than the highest
+                            performer, but avoids the limitations of comparable approaches: 3D deep learning models
+                            depend on PET imaging that is costly and less accessible, support vector machine
+                            implementations scale poorly to large datasets, and K-NN relies on subjective human
+                            assessment.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/lbd-accuracy.png" width="1467" height="825" loading="lazy" alt="Table of model drawbacks beside a bar chart of diagnostic accuracy: K-NN 91.2%, SVM 84.6%, 3D deep learning 89% and our model 90%">
+                        </figure>
+                        <p class="caption label">Fig. 5 — Accuracy and trade-offs against competing models</p>
+                    </section>
+
+                    <section id="market">
+                        <h2>Market &amp; rollout</h2>
+                        <p>
+                            The system is designed to integrate with EEG hardware already installed in hospitals,
+                            minimising the cost of adoption and making the neurology departments of major hospitals a
+                            viable primary market.
+                        </p>
+                        <p>
+                            Supervised training of the model is estimated at $3 million upfront, of which 40% is
+                            allocated to clinical trials and regulatory approval. Across a five-year implementation
+                            timeline — pilot testing, regulatory submission, approval in year 3, followed by early
+                            adoption and full deployment — the model reaches profitability in year 3 at a subscription
+                            price of $2,000 to $4,000 per month.
+                        </p>
+                    </section>
+                </article>
+            </div>
+        </div>
+
+        <nav class="pager" aria-label="More projects">
+            <div class="wrap">
+                <a href="glaucoma-gene-therapy.html"><span class="label">← Previous</span><strong>MMP-3 gene therapy for glaucoma</strong></a>
+                <a href="xenotransplantation.html"><span class="label">Next →</span><strong>Crossing Species Lines</strong></a>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="wrap site-footer">
+        <span>© 2026 Owen Liu</span>
+        <a href="../index.html">Home</a>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

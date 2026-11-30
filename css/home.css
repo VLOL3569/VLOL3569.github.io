@@ -1,0 +1,183 @@
+/* Home page styles. Project pages use project.css. */
+
+:root {
+    --ink: #000;
+    --paper: #fff;
+    --muted: #555;
+    --rule: #d0d0d0;
+    --placeholder: #ececec;
+    --figure: #fafafa;      /* ground behind figures and diagrams */
+    --tint: #f5f5f5;        /* row hover and panels */
+    --font: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Eyebrow labels: the small category text above or beside a title */
+.eyebrow {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+}
+
+h1, h2, h3, p { margin: 0; }
+img { display: block; max-width: 100%; }
+
+.wrap { max-width: 1184px; margin: 0 auto; padding-inline: 48px; }
+.muted { font-size: 15px; color: var(--muted); }
+
+.skip {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--ink); color: var(--paper); padding: 8px 12px;
+}
+.skip:focus { left: 8px; }
+
+/* Header */
+.site-header {
+    padding-block: 20px;
+    display: flex; justify-content: flex-end;
+}
+.wordmark { font-size: 20px; font-weight: 600; }
+.nav { display: flex; gap: 28px; font-size: 16px; }
+
+/* Intro */
+.intro {
+    padding-top: 16px; padding-bottom: 64px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 64px; align-items: center;
+}
+.intro-logos { display: flex; flex-direction: column; gap: 24px; }
+.intro-logos img { width: 100%; height: 90px; object-fit: contain; }
+.intro h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05; font-weight: 500; letter-spacing: -0.03em;
+}
+.intro-sub { margin-top: 8px; font-size: 18px; color: var(--muted); }
+.intro-bio { margin-top: 20px; font-size: 18px; line-height: 1.6; max-width: 62ch; color: var(--muted); }
+
+.section { padding-bottom: 80px; }
+
+/* Image boxes (grey until the image loads) */
+.media { background: var(--placeholder); overflow: hidden; }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.media.contain { background: var(--figure); }
+.media.contain img { object-fit: contain; background: transparent; }
+
+/* Featured project */
+.featured {
+    display: flex; flex-wrap: wrap; gap: 48px; align-items: center;
+    padding: 40px;
+    background: var(--tint);
+    border-top: 2px solid var(--ink);
+    transition: background 0.15s ease;
+}
+.featured:hover { text-decoration: none; background: #efefef; }
+.featured:hover h2 { text-decoration: underline; }
+.featured-media { flex: 999 1 560px; aspect-ratio: 1206 / 515; background: var(--paper); }
+.featured-text { flex: 1 1 300px; }
+.meta {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+}
+.featured h2 { margin-top: 12px; font-size: 44px; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; }
+.featured-desc { margin-top: 16px; font-size: 18px; line-height: 1.5; }
+.more { margin-top: 24px; font-size: 17px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Project list */
+.project-list { list-style: none; margin: 0; padding: 0; }
+.project-list li { border-bottom: 1px solid var(--rule); }
+.project-list li:last-child { border-bottom-color: var(--ink); }
+.project-list a {
+    display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center;
+    padding: 24px 20px;
+    margin-inline: -20px;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+.project-list a:hover {
+    text-decoration: none;
+    background: var(--tint);
+    transform: translateX(4px);
+}
+.project-list a:hover h3 { text-decoration: underline; }
+.thumb { width: 168px; aspect-ratio: 3 / 2; flex-shrink: 0; }
+.row-text { flex: 999 1 360px; min-width: 0; }
+.row-text h3 { font-size: 24px; font-weight: 500; }
+.row-text p { margin-top: 4px; font-size: 16px; color: var(--muted); }
+.row-meta {
+    flex: 1 1 180px; text-align: right;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* Education */
+.section-title {
+    font-size: 36px; font-weight: 500;
+    border-top: 2px solid var(--ink); padding-top: 40px; margin-bottom: 28px;
+}
+.edu { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.edu-logo { flex: 0 0 240px; aspect-ratio: 1 / 1; }
+.edu-logo img { object-fit: contain; padding: 24px; }
+.edu-text { flex: 999 1 400px; min-width: 0; }
+.edu-school { font-size: 24px; font-weight: 600; }
+.edu-school span { font-weight: 400; color: var(--muted); }
+.edu-program { margin: 6px 0 4px; font-size: 17px; }
+.kicker {
+    margin: 32px 0 12px;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.clubs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.clubs li { padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.club-name { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.club-name span { font-weight: 400; color: var(--muted); }
+
+/* Contact */
+.contact { background: var(--ink); color: var(--paper); }
+.contact a { color: var(--paper); }
+.contact-row {
+    padding-block: 72px 56px;
+    display: flex; flex-wrap: wrap; gap: 24px 48px;
+    justify-content: space-between; align-items: center;
+}
+.contact-mail {
+    font-size: clamp(28px, 4vw, 44px); font-weight: 500;
+    border-bottom: 1px solid var(--paper); padding-bottom: 4px;
+}
+.contact-mail:hover { text-decoration: none; opacity: 0.8; }
+.contact-links { display: flex; gap: 28px; font-size: 18px; }
+
+/* Footer sits inside the dark band so the page ends on one block */
+.contact .site-footer {
+    padding: 0 0 40px;
+    font-size: 13px; color: rgba(255, 255, 255, 0.55);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 24px;
+}
+.site-footer { padding-block: 24px; font-size: 14px; color: var(--muted); }
+
+/* Phones */
+@media (max-width: 640px) {
+    .wrap { padding-inline: 20px; }
+    .intro { grid-template-columns: 1fr; gap: 32px; padding-bottom: 48px; }
+    .intro-logos { flex-direction: row; }
+    .intro-logos img { width: 140px; height: 64px; }
+    .row-meta { text-align: left; }
+    .thumb { width: 100%; }
+    .edu-logo { flex-basis: 160px; }
+}

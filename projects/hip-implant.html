@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hip implant redesign — Owen Liu</title>
+    <meta name="description" content="Redesign of a failed femoral implant using a carbon-fibre-reinforced polymer, wider stem and grooves for better load transfer and bone integration.">
+    <meta property="og:image" content="../assets/img/hip-implant-assembly.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+    <header class="site-header wrap">
+        <a class="wordmark" href="../index.html">Owen Liu</a>
+        <nav class="nav" aria-label="Main">
+            <a href="../index.html#work" aria-current="page">Projects</a>
+            <a href="../index.html#education">Education</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="wrap">
+            <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+
+            <div class="p-head p-head-grid">
+                <div>
+                    <p class="label">Medical device design</p>
+                    <h1>Hip implant redesign</h1>
+                    <p class="p-dek">
+                        A replacement femoral implant for a 51-year-old total hip arthroplasty patient whose
+                        previous implant failed from aseptic loosening.
+                    </p>
+                </div>
+                <dl class="spec">
+                    <div><dt>Shown at</dt><dd>iBioMed Fall Showcase, December 4th 2024</dd></div>
+                    <div><dt>Date</dt><dd>October – December 2024</dd></div>
+                    <div><dt>Tools</dt><dd>Autodesk Inventor, Python</dd></div>
+                </dl>
+            </div>
+
+            <figure class="p-hero">
+                <img src="../assets/img/hip-implant-assembly.png" width="1677" height="720" alt="CAD render of the carbon-fibre hip implant assembly">
+            </figure>
+            <p class="caption label">Fig. 1 — Implant assembly, modelled in Autodesk Inventor</p>
+
+            <div class="p-body">
+                <aside class="p-toc" aria-label="On this page">
+                    <span class="label">On this page</span>
+                    <ol>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#model">3D model</a></li>
+                        <li><a href="#poster">Poster</a></li>
+                    </ol>
+                </aside>
+
+                <article class="p-content">
+                    <section id="overview">
+                        <h2>Overview</h2>
+                        <div class="p-split">
+                            <p>
+                                We designed a replacement femoral implant for a 51-year-old total hip arthroplasty patient whose
+                                previous implant had failed from aseptic loosening. The redesign moves to a carbon-fibre-reinforced
+                                polymer with a wider stem and surface grooves, aiming to spread load more evenly and improve
+                                integration with the surrounding bone.
+                            </p>
+                            <figure>
+                                <img src="../assets/img/hip-implant-xray.png" width="551" height="652" alt="X-ray of the patient's left hip showing the original femoral implant">
+                                <figcaption class="label">Fig. 2 — X-ray of the failed implant</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section id="model">
+                        <h2>3D model</h2>
+                        <figure class="viewer" data-model="../models/hip-implant.stl" aria-label="Interactive 3D model of the hip implant assembly">
+                            <div class="viewer-bar">
+                                <span class="label">Fig. 3 — Implant assembly</span>
+                                <div class="viewer-tools">
+                                    <button type="button" data-action="reset" disabled>Reset</button>
+                                    <button type="button" data-action="wireframe" disabled>Wireframe</button>
+                                </div>
+                            </div>
+                            <div class="viewer-stage">
+                                <div class="viewer-empty">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+                                    <p>Interactive model coming soon.</p>
+                                    <code>models/hip-implant.stl</code>
+                                </div>
+                            </div>
+                        </figure>
+                        <p class="caption label" style="margin-bottom:0">Drag to rotate · scroll to zoom · modelled in Autodesk Inventor</p>
+                    </section>
+
+                    <section id="poster">
+                        <h2>Poster</h2>
+                        <p><em>From Loosening to Lasting: Bioactive Solutions for Hip Implants</em>, presented at the iBioMed Fall Showcase.</p>
+                        <figure class="p-hero contain">
+                            <img src="../assets/img/hip-implant-poster.jpg" width="3000" height="2250" loading="lazy" alt="Poster: From Loosening to Lasting: Bioactive Solutions for Hip Implants, covering background, patient profile, design, material, bioactive coating, strength testing and limitations">
+                        </figure>
+                        <p class="caption label" style="margin-bottom:0">Fig. 4 — Showcase poster</p>
+                    </section>
+                </article>
+            </div>
+        </div>
+
+        <nav class="pager" aria-label="More projects">
+            <div class="wrap">
+                <a href="parkinsons-circuit.html"><span class="label">← Previous</span><strong>Genetic circuit for Parkinson's disease</strong></a>
+                <a href="assistive-chopper.html"><span class="label">Next →</span><strong>Assistive chopping device</strong></a>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="wrap site-footer">
+        <span>© 2026 Owen Liu</span>
+        <a href="../index.html">Home</a>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

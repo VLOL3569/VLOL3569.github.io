@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistive chopping device — Owen Liu</title>
+    <meta name="description" content="A 3D-printed, Raspberry Pi-controlled device that helps blind and visually impaired people chop fruits and vegetables safely.">
+    <meta property="og:image" content="../assets/img/chopper.jpg">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+    <header class="site-header wrap">
+        <a class="wordmark" href="../index.html">Owen Liu</a>
+        <nav class="nav" aria-label="Main">
+            <a href="../index.html#work" aria-current="page">Projects</a>
+            <a href="../index.html#education">Education</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="wrap">
+            <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+
+            <div class="p-head p-head-grid">
+                <div>
+                    <p class="label">Prototype</p>
+                    <h1>Assistive chopping device</h1>
+                    <p class="p-dek">
+                        A 3D-printed, Raspberry Pi-controlled device that lets blind and visually impaired people chop
+                        fruits and vegetables safely and intuitively.
+                    </p>
+                </div>
+                <dl class="spec">
+                    <div><dt>Course</dt><dd>IBEHS 1P10</dd></div>
+                    <div><dt>Date</dt><dd>January – February 2025</dd></div>
+                    <div><dt>My role</dt><dd>Coordinator, computing sub-team</dd></div>
+                    <div><dt>Tools</dt><dd>Raspberry Pi, Python</dd></div>
+                    <div><dt>Code</dt><dd><a href="https://github.com/VLOL3569/The-CHOPPER" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+                </dl>
+            </div>
+
+            <figure class="p-hero">
+                <img src="../assets/img/chopper.jpg" width="1400" height="967" alt="3D-printed blue prototype of an automated vegetable chopping device with yellow gear motors">
+            </figure>
+            <p class="caption label">Fig. 1 — The working prototype</p>
+
+            <div class="p-body">
+                <aside class="p-toc" aria-label="On this page">
+                    <span class="label">On this page</span>
+                    <ol>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#problem">The problem</a></li>
+                        <li><a href="#build">How it works</a></li>
+                        <li><a href="#testing">Testing &amp; results</a></li>
+                        <li><a href="#files">Code</a></li>
+                    </ol>
+                </aside>
+
+                <article class="p-content">
+                    <section id="overview">
+                        <h2>Overview</h2>
+                        <p>
+                            For IBEHS 1P10, my team built an automated device that lets blind and visually impaired people
+                            chop fruits and vegetables safely. I was the team's coordinator and part of the computing
+                            sub-team, where I wired the electronics and wrote the Python program that runs the device.
+                        </p>
+                    </section>
+
+                    <section id="problem">
+                        <h2>The problem</h2>
+                        <p>
+                            Blind and visually impaired people describe chopping as the most strenuous and time-consuming
+                            task in the kitchen. Using a knife without sight has a steep learning curve and a high risk of
+                            slipping, so more meals get eaten out, which leads to poorer nutrition.
+                        </p>
+                    </section>
+
+                    <section id="build">
+                        <h2>How it works</h2>
+                        <p>
+                            Food goes on a platform with a force-sensitive resistor under each of its two blades. Each blade
+                            is driven by its own DC motor through a gear train. We chose DC over servo motors so blade
+                            speed could be controlled.
+                        </p>
+                        <ul>
+                            <li><strong>Detection:</strong> the program takes a rolling average of each sensor and waits until the weight is past a threshold and steady (low standard deviation), so it doesn't fire while the user is still placing food.</li>
+                            <li><strong>Warning:</strong> a buzzer beeps faster and faster before the blades start.</li>
+                            <li><strong>Chopping:</strong> only the blade above a loaded sensor runs, and pulse-width modulation scales its speed with the weight detected.</li>
+                            <li><strong>Cooldown:</strong> the blades stay locked until the food is lifted off, then a short buzz tells the user it's ready again.</li>
+                        </ul>
+                    </section>
+
+                    <section id="testing">
+                        <h2>Testing &amp; results</h2>
+                        <p>
+                            Once the 3D-printed parts were done, we calibrated the weight threshold, buzzer length and
+                            motor speed on the real mechanism, partly over Teams while I was sick. We demonstrated the
+                            prototype at the DP3 Design Expo by chopping Play-Doh.
+                        </p>
+                        <p>
+                            The force sensors were the weak point: inconsistent and hard to place. A next version would
+                            use more reliable sensors, add more blades and sensors across the platform, and put a guard
+                            on the blades when they aren't running.
+                        </p>
+                    </section>
+
+                    <section id="files">
+                        <h2>Code</h2>
+                        <ul class="files">
+                            <li><a href="https://github.com/VLOL3569/The-CHOPPER" target="_blank" rel="noopener"><span>Source code — VLOL3569/The-CHOPPER</span><span class="label">GitHub ↗</span></a></li>
+                        </ul>
+                    </section>
+                </article>
+            </div>
+        </div>
+
+        <nav class="pager" aria-label="More projects">
+            <div class="wrap">
+                <a href="hip-implant.html"><span class="label">← Previous</span><strong>Hip implant redesign</strong></a>
+                <a href="glaucoma-gene-therapy.html"><span class="label">Next →</span><strong>MMP-3 gene therapy for glaucoma</strong></a>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="wrap site-footer">
+        <span>© 2026 Owen Liu</span>
+        <a href="../index.html">Home</a>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

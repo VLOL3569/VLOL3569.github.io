@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culinary alternatives to salmon — Owen Liu</title>
+    <meta name="description" content="Using SDS-PAGE and α-actin sequence analysis to assess evolutionary relationships between aquatic species and identify viable culinary substitutes for salmon.">
+    <meta property="og:image" content="../assets/img/actin-gels.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+    <header class="site-header wrap">
+        <a class="wordmark" href="../index.html">Owen Liu</a>
+        <nav class="nav" aria-label="Main">
+            <a href="../index.html#work" aria-current="page">Projects</a>
+            <a href="../index.html#education">Education</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="wrap">
+            <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+
+            <div class="p-head p-head-grid">
+                <div>
+                    <p class="label">Biotech SHSM Capstone Project</p>
+                    <h1>Culinary alternatives to salmon</h1>
+                    <p class="p-dek">
+                        Assessing evolutionary relationships between aquatic species by SDS-PAGE and α-actin sequence
+                        analysis, to evaluate viable substitutes for salmon in the culinary industry.
+                    </p>
+                </div>
+            </div>
+
+            <figure class="p-hero contain">
+                <img src="../assets/img/actin-gels.png" width="760" height="790" alt="Six panels showing three Coomassie-stained SDS-PAGE gels, each paired with a contrast-enhanced version annotated with lane labels L3 to L9 and dashed lines marking band positions">
+            </figure>
+            <p class="caption label">Fig. 1 — Replicate gels, original and annotated, with bands marked for measurement</p>
+
+            <div class="p-body">
+                <aside class="p-toc" aria-label="On this page">
+                    <span class="label">On this page</span>
+                    <ol>
+                        <li><a href="#abstract">Abstract</a></li>
+                        <li><a href="#methods">Methods</a></li>
+                        <li><a href="#results">Results</a></li>
+                        <li><a href="#sequence">Sequence analysis</a></li>
+                        <li><a href="#conclusions">Conclusions</a></li>
+                    </ol>
+                </aside>
+
+                <article class="p-content">
+                    <section id="abstract">
+                        <h2>Abstract</h2>
+                        <p>
+                            The evolutionary relationships among various aquatic species were examined to seek viable
+                            alternatives to salmon in the culinary industry. The protein samples of five different
+                            aquatic species (A, B, C, D, E), along with a Precision Plus Kaleidoscope Protein Ladder and
+                            actin myosin standard were run through SDS-PAGE. The bands produced on the gel indicated
+                            that Sample C had a consistently low percentage similarity (mean = 25.44%, STDEV = 8.58%)
+                            with the other samples, while Sample D had the percentage greatest similarities with the
+                            other samples (mean: 40.31%, STDEV = 23.00%). Computational analysis was performed on the
+                            α-actin amino acid sequences of <em>S. salar</em>, <em>T. albacares</em>,
+                            <em>O. vulgaris</em>, <em>H. hippoglossus</em>, and <em>O. massambicus</em>, suggesting a
+                            link between salmon and tilapia species. The efficacy of a particular species in place of
+                            salmon was not supported and further studies should be conducted to localize certain
+                            proteins.
+                        </p>
+                    </section>
+
+                    <section id="methods">
+                        <h2>Methods</h2>
+                        <p>
+                            Protein flesh from five unidentified aquatic samples (A–E) was homogenised in Laemmli
+                            sample buffer, heated to 95 °C, and resolved by sodium dodecyl-sulfate polyacrylamide gel
+                            electrophoresis (SDS-PAGE) on a Mini-PROTEAN TGX precast gel at 300 V for 18 minutes,
+                            alongside a Precision Plus Kaleidoscope protein ladder and an actin myosin standard. Gels
+                            were stained with Bio-Safe Coomassie.
+                        </p>
+                        <p>
+                            SDS-PAGE separates proteins by molecular weight, allowing biological relatedness between
+                            organisms to be inferred from band patterns. Three replicate gels were run and compared.
+                        </p>
+                    </section>
+
+                    <section id="results">
+                        <h2>Results</h2>
+                        <p>
+                            Retention factors (<em>R<sub>f</sub></em>) were calculated for each band and standardised
+                            across gels against the actin myosin standard. Bands not reproduced in at least two gels
+                            were discarded. Sample B produced the fewest bands (4); Samples A and E produced the most
+                            (9 each).
+                        </p>
+                        <p>
+                            A standard curve constructed from the protein ladder gave a strong negative linear
+                            correlation between <em>R<sub>f</sub></em> and log molecular weight, yielding estimated
+                            band weights from 18.21 to 404.33 kDa (mean 105.7 kDa, SD 95.26 kDa).
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/actin-molecular-weights.png" width="880" height="1010" loading="lazy" alt="Four panels: the Precision Plus protein ladder with known molecular weights, a standard curve of log molecular weight against retention factor with best fit and gradient bounds, the fitted equation, and a bar chart of estimated molecular weights per sample with 95% confidence intervals">
+                        </figure>
+                        <p class="caption label">Fig. 2 — Standard curve and estimated molecular weights by sample</p>
+                        <p>
+                            Percentage similarity between samples was calculated from shared bands. Sample C was
+                            consistently dissimilar to the others (mean 25.44%, SD 8.58%), while Sample D showed the
+                            greatest mean similarity (48.85%). The closest pair was A and D, at 66.67%. Sample C was
+                            therefore placed as an outgroup on the resulting cladogram.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/actin-cladogram-samples.png" width="560" height="320" loading="lazy" alt="Cladogram of the five unknown samples with C as the outgroup, then B, then A and D grouped together, and E on the main branch">
+                        </figure>
+                        <p class="caption label">Fig. 3 — Hypothesised relationships between samples, from shared band similarity</p>
+                    </section>
+
+                    <section id="sequence">
+                        <h2>Sequence analysis</h2>
+                        <p>
+                            Actin is a highly abundant and conserved eukaryotic protein. α-actin amino acid sequences
+                            for <em>S. salar</em> (Atlantic salmon), <em>T. albacares</em> (yellowfin tuna),
+                            <em>O. vulgaris</em> (common octopus), <em>H. hippoglossus</em> (Atlantic halibut) and
+                            <em>O. mossambicus</em> (Mozambique tilapia) were retrieved from the NCBI Protein Database
+                            using Biopython. Pairwise percentage identity was computed with the Levenshtein distance
+                            algorithm via the python-Levenshtein module.
+                        </p>
+                        <p>
+                            Yellowfin tuna and Atlantic halibut were 100% identical. Salmon and tilapia were also
+                            highly similar at 99.21%. Octopus showed no high identity with any single species and was
+                            treated as an outgroup.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/actin-cladogram-reference.png" width="620" height="320" loading="lazy" alt="Cladogram of five reference species with common octopus as the outgroup, Atlantic salmon grouped with Mozambique tilapia, and yellowfin tuna grouped with Atlantic halibut">
+                        </figure>
+                        <p class="caption label">Fig. 4 — Hypothesised relationships between reference species, from α-actin identity</p>
+                    </section>
+
+                    <section id="conclusions">
+                        <h2>Conclusions</h2>
+                        <p>
+                            Both cladograms produced a single distinct outgroup, suggesting Sample C may have been
+                            octopus. On the balance of similarity values, Sample B was tentatively assigned to salmon
+                            and Sample D to tilapia, which supports a link between the two species. Salmon and tilapia
+                            share several practical characteristics: both tolerate fresh and saltwater environments,
+                            both are predominantly farmed commercially, and both carry substantially lower mercury
+                            concentrations than halibut or tuna.
+                        </p>
+                        <p>
+                            The efficacy of any particular species as a substitute for salmon was not supported by this
+                            data. The sample cladogram could not be reliably correlated with the reference cladogram,
+                            several lanes failed to produce expected bands, and no distinction could be drawn between
+                            Samples A and E given that tuna and halibut were 100% identical. SDS-PAGE separates by
+                            molecular weight alone and cannot distinguish different proteins of similar size;
+                            immunodetection with specific antibodies would be required to localise particular proteins
+                            in further work.
+                        </p>
+                    </section>
+                </article>
+            </div>
+        </div>
+
+        <nav class="pager" aria-label="More projects">
+            <div class="wrap">
+                <a href="innovatx.html"><span class="label">← Previous</span><strong>INNOVATX case competition</strong></a>
+                <a href="parkinsons-circuit.html"><span class="label">Next →</span><strong>Genetic circuit for Parkinson's disease</strong></a>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="wrap site-footer">
+        <span>© 2026 Owen Liu</span>
+        <a href="../index.html">Home</a>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

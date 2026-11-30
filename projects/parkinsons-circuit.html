@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genetic circuit for Parkinson's disease — Owen Liu</title>
+    <meta name="description" content="An engineered B. subtilis AND gate that senses misfolded α-synuclein and low butyrate in the gut, cleaves the aggregates, and reports with GFP in stool.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+    <header class="site-header wrap">
+        <a class="wordmark" href="../index.html">Owen Liu</a>
+        <nav class="nav" aria-label="Main">
+            <a href="../index.html#work" aria-current="page">Projects</a>
+            <a href="../index.html#education">Education</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="wrap">
+            <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+
+            <div class="p-head p-head-grid">
+                <div>
+                    <p class="label">Genetic engineering</p>
+                    <h1>Genetic circuit for Parkinson's disease intervention</h1>
+                    <p class="p-dek">
+                        I designed a <em>Bacillus subtilis</em> genetic circuit in MATLAB that responds to early Parkinson's disease biomarkers in the gut. The biological response to mitigate further disease development consists of cleaving misfolded α-synuclein aggregates, while the diagnostic response involves the translation of a fluorescent reporter that can be detected in stool.
+                    </p>
+                </div>
+                <dl class="spec">
+                    <div><dt>Presented at</dt><dd>iBioMed Showcase, April 7th 2026</dd></div>
+                    <div><dt>Course</dt><dd>IBEHS 2PB2 - Health Solutions Design Projects II-B: Project in Genetic Engineering</dd></div>
+                    <div><dt>Date</dt><dd>January 2026 - April 2026</dd></div>
+                    <div><dt>Tools</dt><dd>MATLAB, Benchling, Python</dd></div>
+                </dl>
+            </div>
+
+            <figure class="p-hero contain">
+                <img src="../assets/img/pd-circuit-overview.png" width="1206" height="515" alt="Overview of the circuit: elevated misfolded α-synuclein and reduced butyrate activate cleavage of aggregates and GFP output detectable in stool">
+            </figure>
+            <p class="caption label">Fig. 1. Elevated misfolded α-synuclein and reduced butyrate activate the circuit, which cleaves the aggregates and produces GFP as a stool-detectable signal.</p>
+
+            <div class="p-body">
+                <aside class="p-toc" aria-label="On this page">
+                    <span class="label">On this page</span>
+                    <ol>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#design">Circuit and plasmid design</a></li>
+                        <li><a href="#model">Computational model</a></li>
+                        <li><a href="#app">Web application</a></li>
+                        <li><a href="#limitations">Limitations</a></li>
+                    </ol>
+                </aside>
+
+                <article class="p-content">
+                    <section id="overview">
+                        <h2>Overview</h2>
+                        <p>
+                            Parkinson's disease is diagnosed only once motor symptoms appear, by which point substantial
+                            neuronal loss has already occurred. Misfolded α-synuclein accumulates in the gastrointestinal
+                            tract well before the disease reaches the central nervous system, and reduced butyrate is a
+                            hallmark of the gut dysbiosis that accompanies it. This project targets that earlier window.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/Group32_Milestone4.png" width="1280" height="720" loading="lazy" alt="Overview diagram of the Parkinson's disease detection pathology arising from low butyrate and misfolded α-synuclein in the gut.">
+                        </figure>
+                        <p class="caption label">Fig. 2. Hallmarks of early Parkinson's disease pathology, involving misfolded α-synuclein and low butyrate in the gut.</p>
+                    </section>
+
+                    <section id="design">
+                        <h2>Circuit and plasmid design</h2>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/2PB2_Final_PDPDP_SBOL.png" width="1600" height="476" loading="lazy" alt="SBOL diagram of the AND-gate genetic circuit">
+                        </figure>
+                        <p class="caption label">Fig. 3. SBOL diagram of the genetic AND logic circuit, which produces fluorescent output only when misfolded α-synuclein is present and butyrate is low.</p>
+                        <p>
+                            Cyclophilin D binds misfolded α-synuclein at its acidic C-terminus. I fused it to
+                            kallikrein-6 so that the two function as a single protein switch: binding induces a
+                            conformational change in cyclophilin D that activates the protease. The activated fusion
+                            then cleaves both the α-synuclein aggregates and an inhibitory linker on a modified LuxR
+                            regulator, which in turn drives expression of T7 RNA polymerase.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/combined.png" width="1600" height="443" loading="lazy" alt="Two-panel schematic. Left: misfolded α-synuclein (red tangle) enters the binding cleft of a green CypD–KLK6 complex, switching it from inactive to active; an inset shows scissors cutting the chain between Arg and Gly in a Val-Leu-Arg-Gly-Ser sequence, and the cleaved α-synuclein exits. Right: a LuxR protein (blue tangle) with a short orange appended tail enters the cleft of an already-active CypD–KLK6 complex; the same VLR↓GS site is cut, and active LuxR exits separated from the orange tail.">
+                        </figure>
+                        <p class="caption label">Fig. 4. Left: misfolded α-synuclein binds and activates the CypD–KLK6 complex, which cleaves it at the VLR↓GS motif. Right: a LuxR variant carrying that same motif as an appended tail is cleaved by the active complex, freeing functional LuxR as a reporter of complex activity.</p>
+                        <p>
+                            The second input is handled by a butyrate-responsive promoter driving T7 lysozyme, which
+                            inhibits the polymerase. Under healthy butyrate levels the polymerase remains suppressed, so
+                            T7 RNA polymerase accumulates and drives GFP expression only when α-synuclein is elevated
+                            and butyrate is depleted. Therapeutic cleavage occurs upstream of the reporter, meaning a
+                            fluorescent sample indicates that the system is both detecting and acting on the pathology.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/plasmid-map.png" width="940" height="826" loading="lazy" alt="Benchling plasmid map of the Golden Gate assembly">
+                        </figure>
+                        <p class="caption label">Fig. 5. Benchling plasmid map of the Golden Gate assembly carrying the circuit.</p>
+                        <p>
+                            The circuit was designed in Benchling and exported as a plasmid map. The plasmid contains a Golden Gate assembly of
+                            the circuit, a chloramphenicol resistance marker, and a pUC origin of replication. It is
+                            intended to be transformed into a <em>B. subtilis</em> chassis for eventual in vivo testing.
+                        </p>
+                    </section>
+
+                    <section id="model">
+                        <h2>Computational model</h2>
+                        <p>
+                            The circuit was implemented as an ODE model in MATLAB SimBiology, tracking every transcript,
+                            protein and complex within a single cell. Transcriptional regulation was modelled with
+                            Hill-type activation kinetics, and all parameters were drawn from published measurements of
+                            the component parts.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/figure_table_graph.png" width="1521" height="931" loading="lazy" alt="GFP expression over time across the four input conditions">
+                        </figure>
+                        <p class="caption label">Fig. 6. GFP expression across the four combinations of α-synuclein and butyrate concentration.</p>
+                        <p>
+                            Simulation confirmed the intended logic. GFP output under dual-input conditions exceeded
+                            every other combination by an order of magnitude. Steady-state GFP increased linearly with
+                            initial α-synuclein concentration with a zero intercept, indicating no basal output in the
+                            absence of the biomarker and a graded rather than binary response. Across simulated mild,
+                            moderate and severe disease conditions, the model predicted a 35 to 50 percent reduction in
+                            misfolded α-synuclein.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <img src="../assets/img/figure_severity.png" width="1107" height="726" loading="lazy" alt="Steady-state GFP expression and α-synuclein cleavage across mild, moderate and severe disease conditions">
+                        </figure>
+                        <p class="caption label">Fig. 7. Steady-state GFP expression and α-synuclein cleavage across simulated mild, moderate and severe disease conditions.</p>
+                    </section>
+                    <section id="app">
+                        <h2>Web application</h2>
+                        <p>
+                            To make the fluorescent output clinically interpretable, I built a web application that
+                            quantifies GFP signal from an image of a sample. The user selects a sample region and a
+                            background region, and the application measures mean green intensity, corrects for
+                            background, and converts the result into a risk score. Readings are stored against a patient
+                            record so that signal can be tracked longitudinally and compared across visits.
+                        </p>
+                        <figure class="p-hero contain p-fig">
+                            <video src="../assets/videos/trimmed.mp4" controls muted playsinline preload="metadata" aria-label="Walkthrough of the web application: selecting sample and background regions, computing a risk score, and tracking readings across visits"></video>
+                        </figure>
+                    </section>
+
+                    <section id="limitations">
+                        <h2>Limitations</h2>
+                        <p>
+                            The circuit is leaky. Any concentration of α-synuclein is sufficient to activate the fusion
+                            protease, and the inhibition of T7 RNA polymerase by T7 lysozyme is a reversible equilibrium,
+                            so a fraction of free polymerase remains available at all times and low-level GFP persists
+                            under non-pathological conditions. The linear dose-response also means the circuit has no
+                            defined switching threshold, and at mild disease concentrations the predicted output
+                            approaches the detection limit of a standard microplate fluorometer.
+                        </p>
+                        <p>
+                            The most significant uncertainty is the behaviour of the fusion protein itself. No
+                            experimentally validated binding constants exist for its interaction with misfolded
+                            α-synuclein, so the model relied on estimates from reported kallikrein-6 substrate
+                            interactions, and weaker binding than assumed would reduce both fluorescent output and
+                            therapeutic cleavage. The modified LuxR regulator has likewise not been demonstrated
+                            experimentally. Characterising both would be the first priority of any wet-lab work.
+                        </p>
+                    </section>
+                </article>
+            </div>
+        </div>
+
+        <nav class="pager" aria-label="More projects">
+            <div class="wrap">
+                <a href="actin-bioinformatics.html"><span class="label">← Previous</span><strong>Culinary alternatives to salmon</strong></a>
+                <a href="hip-implant.html"><span class="label">Next →</span><strong>Hip implant redesign</strong></a>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="wrap site-footer">
+        <span>© 2026 Owen Liu</span>
+        <a href="../index.html">Home</a>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
